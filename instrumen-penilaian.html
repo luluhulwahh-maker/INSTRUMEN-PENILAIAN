@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubrik Penilaian BILANGKU 100</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #243047;
+}
+
+header {
+    background: #2457a6;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 5px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+    overflow-x: auto;
+}
+
+h2 {
+    color: #2457a6;
+    margin-top: 0;
+}
+
+input, select {
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    width: 100%;
+    min-width: 100px;
+}
+
+.identity {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #d8e0eb;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14px;
+}
+
+th {
+    background: #e8f0ff;
+    color: #1e3a70;
+    text-align: center;
+}
+
+td select {
+    min-width: 90px;
+}
+
+button {
+    background: #2457a6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #173d7b;
+}
+
+.result {
+    background: #eaf2ff;
+    border-left: 5px solid #2457a6;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.score {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2457a6;
+}
+
+.note {
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media print {
+    body { background: white; }
+    button { display: none; }
+    .card { box-shadow: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BILANGKU 100</h1>
+    <p>Rubrik Penilaian Pembelajaran Matematika</p>
+    <p>Kelas I SD | Fase A | Elemen Bilangan</p>
+    <p>Materi: Membaca Bilangan Cacah sampai 100</p>
+</header>
+
+<div class="container">
+
+<!-- IDENTITAS -->
+<section class="card">
+    <h2>Identitas Peserta Didik</h2>
+    <div class="identity">
+        <div>
+            <label>Nama Peserta Didik</label>
+            <input id="nama" placeholder="Masukkan nama">
+        </div>
+        <div>
+            <label>Kelompok</label>
+            <input id="kelompok" placeholder="Masukkan kelompok">
+        </div>
+        <div>
+            <label>Hari / Tanggal</label>
+            <input id="tanggal" type="date">
+        </div>
+    </div>
+</section>
+
+<!-- SIKAP -->
+<section class="card">
+<h2>1. Rubrik Penilaian Afektif (Sikap)</h2>
+<p>Petunjuk: Guru memberikan skor 1–4 berdasarkan pengamatan terhadap sikap peserta didik selama kegiatan pembelajaran.</p>
+
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Skor 4<br>Sangat Berkembang</th>
+<th>Skor 3<br>Berkembang Sesuai Harapan</th>
+<th>Skor 2<br>Mulai Berkembang</th>
+<th>Skor 1<br>Belum Berkembang</th>
+<th>Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>1. Mandiri</b></td>
+<td>Mengerjakan LKPD dan membaca bilangan sampai 100 secara mandiri tanpa bantuan guru maupun teman.</td>
+<td>Mampu mengerjakan LKPD dan membaca bilangan secara mandiri, tetapi masih memerlukan sedikit arahan guru.</td>
+<td>Mampu mengerjakan LKPD dan membaca bilangan, tetapi masih sering memerlukan bimbingan guru dan bantuan teman.</td>
+<td>Belum mampu mengerjakan LKPD dan membaca bilangan tanpa bantuan guru maupun teman.</td>
+<td><select class="sikap">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+
+<tr>
+<td><b>2. Bernalar Kritis</b></td>
+<td>Mampu mengidentifikasi lambang bilangan, mencocokkan dengan nama bilangannya, serta membaca bilangan sampai 100 dengan tepat.</td>
+<td>Mampu mengidentifikasi dan mencocokkan lambang bilangan dengan nama bilangannya, tetapi masih terdapat sedikit kesalahan.</td>
+<td>Mampu mengidentifikasi beberapa lambang bilangan, tetapi masih kesulitan mencocokkan dan membaca nama bilangannya.</td>
+<td>Belum mampu mengidentifikasi lambang bilangan dan mencocokkannya dengan nama bilangan yang tepat.</td>
+<td><select class="sikap">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+
+<tr>
+<td><b>3. Bergotong Royong</b></td>
+<td>Mampu bekerja sama dalam kelompok, aktif mengemukakan ide, membantu teman, dan menghargai pendapat teman saat mengerjakan LKPD.</td>
+<td>Mampu bekerja sama dalam kelompok dan menghargai pendapat teman, tetapi belum aktif membantu atau mengemukakan ide.</td>
+<td>Mampu bekerja sama dalam kelompok, tetapi masih kurang aktif dan kurang menghargai pendapat teman.</td>
+<td>Belum menunjukkan sikap kerja sama dan belum mau terlibat dalam kegiatan kelompok.</td>
+<td><select class="sikap">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+
+<tr>
+<td><b>4. Percaya Diri</b></td>
+<td>Berani membaca bilangan di depan kelas dengan suara jelas, lancar, dan tanpa ragu-ragu.</td>
+<td>Berani membaca bilangan di depan kelas dengan suara cukup jelas, tetapi masih sedikit ragu-ragu.</td>
+<td>Mau membaca bilangan di depan kelas, tetapi masih malu-malu dan membutuhkan dorongan guru.</td>
+<td>Belum berani membaca bilangan di depan kelas meskipun sudah diberikan motivasi oleh guru.</td>
+<td><select class="sikap">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="hitungSikap()">Hitung Nilai Sikap</button>
+<div class="result">
+    Nilai Sikap: <span class="score" id="hasilSikap">-</span>
+    <p id="kategoriSikap">Silakan isi seluruh skor.</p>
+</div>
+<p class="note">Rumus: jumlah skor yang diperoleh ÷ 16 × 100.</p>
+</section>
+
+<!-- PENGETAHUAN -->
+<section class="card">
+<h2>📝 KISI-KISI PENILAIAN BILANGKU</h2>
+<p><b>Materi:</b> Bilangan 1-100 & Nilai Tempat - Kelas 1 SD</p>
+<table>
+<tr><th>No</th><th>Materi</th><th>Indikator</th><th>Nomor Soal</th></tr>
+<tr><td>1</td><td>Membaca bilangan 1-100</td><td>Dapat membaca lambang bilangan 1-100</td><td>1, 3, 7, 8, 10</td></tr>
+<tr><td>2</td><td>Nilai Tempat</td><td>Dapat menentukan puluhan dan satuan</td><td>2, 4, 6, 9</td></tr>
+<tr><td>3</td><td>Membandingkan bilangan</td><td>Dapat menentukan bilangan lebih besar / lebih kecil</td><td>5</td></tr>
+<tr><td>4</td><td>Memasangkan bilangan</td><td>Dapat memasangkan lambang bilangan dengan nama bilangannya</td><td>Game Pasangkan</td></tr>
+</table>
+<p><b>Jumlah Soal:</b> 10 Soal Pilihan Ganda + Game Pasangkan<br>
+<b>Nilai:</b> Setiap soal benar = 10 poin. Total Kuis = 100. Game Pasangkan = 40 poin.</p>
+
+<section class="card">
+<h2>📋 INSTRUMEN PENILAIAN - LEMBAR SOAL</h2>
+<p><b>Nama Siswa:</b> ........................ <b>Kelas:</b> .......... <b>Tanggal:</b> ................<br>
+<b>Petunjuk:</b> Pilih jawaban yang paling benar! Jawab sendiri ya.</p>
+
+<p><b>1.</b> Angka 25 dibaca...? A. Dua Puluh Lima &nbsp; B. Dua Lima &nbsp; C. Lima Puluh Dua<br>
+<b>2.</b> 85 = ... Puluhan + ... Satuan? A. 8 Puluhan + 5 Satuan &nbsp; B. 5 Puluhan + 8 Satuan &nbsp; C. 8 Puluhan + 8 Satuan<br>
+<b>3.</b> Angka 100 dibaca...? A. Sepuluh &nbsp; B. Seratus &nbsp; C. Satu Ratus Puluh<br>
+<b>4.</b> 7 Puluhan + 3 Satuan = ... A. 37 &nbsp; B. 73 &nbsp; C. 70<br>
+<b>5.</b> Yang paling besar? A. 45 &nbsp; B. 32 &nbsp; C. 28<br>
+<b>6.</b> 9 Puluhan + 1 Satuan = ...? A. 91 &nbsp; B. 19 &nbsp; C. 90<br>
+<b>7.</b> Angka 60 dibaca...? A. Enam Puluh &nbsp; B. Enam Nol &nbsp; C. Enam Belas<br>
+<b>8.</b> Angka 42 dibaca...? A. Empat Puluh Dua &nbsp; B. Empat Dua &nbsp; C. Dua Puluh Empat<br>
+<b>9.</b> 91 = ... A. 9 Puluhan + 1 Satuan &nbsp; B. 1 Puluhan + 9 Satuan &nbsp; C. 9 Satuan + 1 Puluhan<br>
+<b>10.</b> Angka 37 dibaca...? A. Tiga Puluh Tujuh &nbsp; B. Tiga Tujuh &nbsp; C. Tujuh Puluh Tiga</p>
+
+<p><b>Nilai Kuis:</b> Jumlah Benar: ..... x 10 = ........<br>
+<b>Game Pasangkan:</b> Skor: ....... / 40<br>
+<b>Catatan Guru:</b> .................................................................................................</p>
+</section><section class="card">
+<h2>2. Rubrik Penilaian Pengetahuan</h2>
+<p>Penilaian pengetahuan diambil dari evaluasi tertulis secara individu pada akhir pembelajaran.</p>
+
+<table>
+<thead>
+<tr>
+<th>Aspek Penilaian</th>
+<th>Deskriptor</th>
+<th>Bobot</th>
+<th>Nilai (0–100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Soal 1: Mengidentifikasi Bilangan</b></td>
+<td>Peserta didik dapat mengidentifikasi lambang bilangan cacah sampai 100 dengan benar.</td>
+<td>30%</td>
+<td><input type="number" class="pengetahuan" min="0" max="100" placeholder="0-100"></td>
+</tr>
+<tr>
+<td><b>Soal 2: Membaca Bilangan</b></td>
+<td>Peserta didik dapat membaca dan menyebutkan nama bilangan cacah sampai 100 dengan tepat.</td>
+<td>35%</td>
+<td><input type="number" class="pengetahuan" min="0" max="100" placeholder="0-100"></td>
+</tr>
+<tr>
+<td><b>Soal 3: Menuliskan Nama Bilangan</b></td>
+<td>Peserta didik dapat menuliskan nama bilangan berdasarkan lambang bilangan yang diberikan dengan benar.</td>
+<td>35%</td>
+<td><input type="number" class="pengetahuan" min="0" max="100" placeholder="0-100"></td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="hitungPengetahuan()">Hitung Nilai Pengetahuan</button>
+<div class="result">
+    Nilai Pengetahuan: <span class="score" id="hasilPengetahuan">-</span>
+    <p id="kategoriPengetahuan">Isi nilai ketiga aspek terlebih dahulu.</p>
+</div>
+<p class="note">Rumus: (Nilai 1 × 30%) + (Nilai 2 × 35%) + (Nilai 3 × 35%).</p>
+</section>
+
+<!-- PSIKOMOTORIK -->
+<section class="card">
+<h2>3. Rubrik Penilaian Psikomotorik (Keterampilan)</h2>
+<p>Penilaian dilakukan melalui pengamatan saat peserta didik menggunakan media digital BILANGKU 100, berdiskusi, mengerjakan LKPD, dan mempresentasikan hasil pekerjaan.</p>
+
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Skor 4<br>Sangat Berkembang</th>
+<th>Skor 3<br>Berkembang Sesuai Harapan</th>
+<th>Skor 2<br>Mulai Berkembang</th>
+<th>Skor 1<br>Belum Berkembang</th>
+<th>Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>1. Menggunakan Media Digital</b></td>
+<td>Mampu menggunakan fitur BILANGKU 100 sesuai instruksi secara tepat dan mandiri.</td>
+<td>Mampu menggunakan fitur media dengan tepat, tetapi masih memerlukan sedikit arahan.</td>
+<td>Mampu menggunakan beberapa fitur, tetapi masih sering melakukan kesalahan dan membutuhkan bimbingan.</td>
+<td>Belum mampu menggunakan media meskipun sudah dibimbing guru.</td>
+<td><select class="psikomotor">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+
+<tr>
+<td><b>2. Membaca Bilangan</b></td>
+<td>Mampu membaca bilangan cacah sampai 100 dengan tepat, lancar, dan suara jelas tanpa bantuan.</td>
+<td>Mampu membaca sebagian besar bilangan dengan benar, tetapi masih terdapat sedikit kesalahan.</td>
+<td>Mampu membaca beberapa bilangan, tetapi masih terbata-bata dan membutuhkan bantuan guru.</td>
+<td>Belum mampu membaca bilangan dengan tepat meskipun sudah diberikan contoh dan bimbingan.</td>
+<td><select class="psikomotor">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+
+<tr>
+<td><b>3. Mencocokkan Bilangan</b></td>
+<td>Mampu mencocokkan lambang bilangan dengan nama bilangannya secara tepat dan mandiri melalui BILANGKU 100 maupun LKPD.</td>
+<td>Mampu mencocokkan sebagian besar lambang bilangan dengan nama bilangannya, tetapi masih memerlukan sedikit arahan.</td>
+<td>Mampu mencocokkan beberapa bilangan, tetapi masih sering mengalami kesalahan.</td>
+<td>Belum mampu mencocokkan lambang bilangan dengan nama bilangannya meskipun sudah dibimbing.</td>
+<td><select class="psikomotor">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+
+<tr>
+<td><b>4. Menyajikan Hasil Pekerjaan</b></td>
+<td>Mampu menyampaikan hasil LKPD dan membacakan bilangan di depan kelas dengan jelas, runtut, dan percaya diri.</td>
+<td>Mampu menyampaikan hasil pekerjaan dan membaca bilangan dengan cukup jelas, tetapi masih sedikit ragu-ragu.</td>
+<td>Mampu menyampaikan hasil pekerjaan, tetapi masih terbata-bata dan membutuhkan bantuan guru.</td>
+<td>Belum mampu menyampaikan hasil pekerjaan atau membacakan bilangan di depan kelas.</td>
+<td><select class="psikomotor">
+<option value="0">Pilih</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1</option>
+</select></td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="hitungPsikomotor()">Hitung Nilai Keterampilan</button>
+<div class="result">
+    Nilai Keterampilan: <span class="score" id="hasilPsikomotor">-</span>
+    <p id="kategoriPsikomotor">Silakan isi seluruh skor.</p>
+</div>
+<p class="note">Rumus: jumlah skor yang diperoleh ÷ 16 × 100.</p>
+</section>
+
+<!-- REKAP -->
+<section class="card">
+<h2>4. Rekapitulasi Hasil Penilaian</h2>
+<p>Hasil setiap aspek penilaian dapat dilihat pada bagian berikut.</p>
+
+<table>
+<thead>
+<tr>
+<th>Jenis Penilaian</th>
+<th>Nilai</th>
+<th>Kategori</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Afektif (Sikap)</td>
+<td id="rekapSikap">-</td>
+<td id="rekapKategoriSikap">-</td>
+</tr>
+<tr>
+<td>Pengetahuan</td>
+<td id="rekapPengetahuan">-</td>
+<td id="rekapKategoriPengetahuan">-</td>
+</tr>
+<tr>
+<td>Psikomotorik (Keterampilan)</td>
+<td id="rekapPsikomotor">-</td>
+<td id="rekapKategoriPsikomotor">-</td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="window.print()">Cetak Rubrik</button>
+<button onclick="resetSemua()">Reset Penilaian</button>
+</section>
+
+</div>
+
+<script>
+function kategori(nilai) {
+    if (nilai >= 91) return "Sangat Berkembang (SB)";
+    if (nilai >= 81) return "Berkembang Sesuai Harapan (BSH)";
+    if (nilai >= 71) return "Mulai Berkembang (MB)";
+    return "Belum Berkembang (BK)";
+}
+
+function hitungSikap() {
+    const data = [...document.querySelectorAll(".sikap")];
+    const skor = data.map(x => Number(x.value));
+
+    if (skor.some(x => x === 0)) {
+        alert("Isi semua skor penilaian sikap terlebih dahulu.");
+        return;
+    }
+
+    const nilai = Math.round(skor.reduce((a,b) => a+b, 0) / 16 * 100);
+    const hasilKategori = kategori(nilai);
+
+    document.getElementById("hasilSikap").textContent = nilai;
+    document.getElementById("kategoriSikap").textContent = hasilKategori;
+    document.getElementById("rekapSikap").textContent = nilai;
+    document.getElementById("rekapKategoriSikap").textContent = hasilKategori;
+}
+
+function hitungPengetahuan() {
+    const data = [...document.querySelectorAll(".pengetahuan")];
+    const nilai = data.map(x => x.value.trim());
+
+    if (nilai.some(x => x === "" || Number(x) < 0 || Number(x) > 100)) {
+        alert("Isi ketiga nilai pengetahuan dengan angka 0 sampai 100.");
+        return;
+    }
+
+    const hasil = Math.round(
+        Number(nilai[0]) * 0.30 +
+        Number(nilai[1]) * 0.35 +
+        Number(nilai[2]) * 0.35
+    );
+
+    const hasilKategori = kategori(hasil);
+
+    document.getElementById("hasilPengetahuan").textContent = hasil;
+    document.getElementById("kategoriPengetahuan").textContent = hasilKategori;
+    document.getElementById("rekapPengetahuan").textContent = hasil;
+    document.getElementById("rekapKategoriPengetahuan").textContent = hasilKategori;
+}
+
+function hitungPsikomotor() {
+    const data = [...document.querySelectorAll(".psikomotor")];
+    const skor = data.map(x => Number(x.value));
+
+    if (skor.some(x => x === 0)) {
+        alert("Isi semua skor penilaian keterampilan terlebih dahulu.");
+        return;
+    }
+
+    const nilai = Math.round(skor.reduce((a,b) => a+b, 0) / 16 * 100);
+    const hasilKategori = kategori(nilai);
+
+    document.getElementById("hasilPsikomotor").textContent = nilai;
+    document.getElementById("kategoriPsikomotor").textContent = hasilKategori;
+    document.getElementById("rekapPsikomotor").textContent = nilai;
+    document.getElementById("rekapKategoriPsikomotor").textContent = hasilKategori;
+}
+
+function resetSemua() {
+    if (!confirm("Apakah seluruh penilaian ingin dihapus?")) return;
+
+    document.querySelectorAll("input, select").forEach(x => x.value = "");
+
+    [
+        "hasilSikap", "hasilPengetahuan", "hasilPsikomotor",
+        "rekapSikap", "rekapPengetahuan", "rekapPsikomotor",
+        "rekapKategoriSikap", "rekapKategoriPengetahuan",
+        "rekapKategoriPsikomotor"
+    ].forEach(id => document.getElementById(id).textContent = "-");
+
+    document.getElementById("kategoriSikap").textContent = "Silakan isi seluruh skor.";
+    document.getElementById("kategoriPengetahuan").textContent = "Isi nilai ketiga aspek terlebih dahulu.";
+    document.getElementById("kategoriPsikomotor").textContent = "Silakan isi seluruh skor.";
+}
+</script>
+
+<section class="card" style="border:3px solid #2196F3;">
+<h2>🔑 I. KUNCI JAWABAN LKPD (UNTUK GURU)</h2>
+<p><b>Jangan dibagikan ke siswa!</b></p>
+
+<h3>Kegiatan 1</h3>
+<table border="1" style="width:100%; border-collapse:collapse; text-align:center; font-size:18px;">
+<tr style="background:#E3F2FD;"><th>No.</th><th>Jawaban</th></tr>
+<tr><td>1</td><td>Dua belas</td></tr>
+<tr><td>2</td><td>Dua puluh lima</td></tr>
+<tr><td>3</td><td>Tiga puluh tujuh</td></tr>
+<tr><td>4</td><td>Lima puluh</td></tr>
+<tr><td>5</td><td>Enam puluh empat</td></tr>
+<tr><td>6</td><td>Tujuh puluh delapan</td></tr>
+<tr><td>7</td><td>Delapan puluh tiga</td></tr>
+<tr><td>8</td><td>Sembilan puluh satu</td></tr>
+<tr><td>9</td><td>Seratus</td></tr>
+</table>
+<p><b>Nilai Kegiatan 1:</b> Benar dibagi 9 x 100. Contoh: Benar 8 = 89</p>
+
+<h3>Kegiatan 2</h3>
+<table border="1" style="width:100%; border-collapse:collapse; text-align:center; font-size:18px;">
+<tr style="background:#E8F5E9;"><th>No.</th><th>Jawaban</th></tr>
+<tr><td>1</td><td>Delapan belas</td></tr>
+<tr><td>2</td><td>Empat puluh dua</td></tr>
+<tr><td>3</td><td>Dua puluh tujuh</td></tr>
+<tr><td>4</td><td>Tujuh puluh lima</td></tr>
+<tr><td>5</td><td>Delapan puluh sembilan</td></tr>
+</table>
+<p><b>Nilai Kegiatan 2:</b> Benar dibagi 5 x 100. Contoh: Benar 4 = 80</p>
+
+<h3>Kegiatan 3</h3>
+<table border="1" style="width:100%; border-collapse:collapse; text-align:center; font-size:18px;">
+<tr style="background:#FFF3E0;"><th>No.</th><th>Jawaban</th></tr>
+<tr><td>1</td><td>21</td></tr>
+<tr><td>2</td><td>36</td></tr>
+<tr><td>3</td><td>54</td></tr>
+<tr><td>4</td><td>72</td></tr>
+<tr><td>5</td><td>95</td></tr>
+</table>
+<p><b>Nilai Kegiatan 3:</b> Benar dibagi 5 x 100. Contoh: Benar 5 = 100</p>
+
+<h3>Kegiatan Kesimpulan</h3>
+<table border="1" style="width:100%; border-collapse:collapse; font-size:18px;">
+<tr style="background:#F3E5F5;"><th>No.</th><th>Jawaban</th></tr>
+<tr><td>1</td><td>Simbol atau tanda yang digunakan untuk menyatakan suatu bilangan.</td></tr>
+<tr><td>2</td><td>Dua puluh tujuh.</td></tr>
+<tr><td>3</td><td>Empat puluh lima.</td></tr>
+<tr><td>4</td><td>Tujuh puluh.</td></tr>
+<tr><td>5</td><td>Seratus.</td></tr>
+</table>
+
+</section>
+</body>
+</html>
